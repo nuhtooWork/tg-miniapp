@@ -6,93 +6,186 @@
     <title>Book a Meeting</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body { font-family: system-ui, -apple-system, sans-serif;
-               padding: 16px; background: var(--tg-theme-bg-color, #fff);
-               color: var(--tg-theme-text-color, #000); }
-        h2 { margin: 0 0 16px 0; font-size: 20px; }
-        label { display: block; margin-top: 14px;
-                font-weight: 600; font-size: 14px; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            padding: 16px; margin: 0;
+            background: var(--tg-theme-secondary-bg-color, #f0f2f5);
+            color: var(--tg-theme-text-color, #1a1a1a);
+            min-height: 100vh;
+        }
+        .card {
+            background: var(--tg-theme-bg-color, #ffffff);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .header { text-align: center; margin-bottom: 24px; }
+        .header .icon { font-size: 40px; margin-bottom: 6px; }
+        h1 { margin: 0; font-size: 22px; font-weight: 700; }
+        .subtitle {
+            margin: 6px 0 0 0;
+            color: var(--tg-theme-hint-color, #666);
+            font-size: 14px;
+        }
+        .field { margin-bottom: 16px; }
+        .field label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: var(--tg-theme-text-color, #333);
+            letter-spacing: 0.2px;
+        }
+        .input-wrap { position: relative; }
+        .input-icon {
+            position: absolute;
+            left: 14px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            pointer-events: none;
+            opacity: 0.7;
+        }
         input, select {
-            width: 100%; padding: 12px; margin-top: 6px; font-size: 16px;
-            border-radius: 10px;
-            border: 1px solid var(--tg-theme-hint-color, #ccc);
-            background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+            width: 100%;
+            padding: 14px 14px 14px 46px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--tg-theme-secondary-bg-color, #e0e0e0);
+            background: var(--tg-theme-bg-color, #fff);
             color: var(--tg-theme-text-color, #000);
-            box-sizing: border-box; }
-        button { width: 100%; padding: 14px; margin-top: 24px;
-                 font-size: 16px; font-weight: 700; border: none;
-                 border-radius: 10px; cursor: pointer;
-                 background: var(--tg-theme-button-color, #2ea6ff);
-                 color: var(--tg-theme-button-text-color, #fff); }
-        button:active { opacity: 0.8; }
-        .hint { font-size: 12px; opacity: 0.6; margin-top: 4px; }
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--tg-theme-button-color, #2ea6ff);
+        }
+        .hint {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-top: 4px;
+            padding-left: 2px;
+        }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: var(--tg-theme-button-color, #2ea6ff);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            margin-top: 8px;
+            transition: opacity 0.2s;
+        }
+        .btn:active { opacity: 0.8; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     </style>
 </head>
 <body>
-    <h2>📅 Book a Meeting</h2>
+<div class="card">
+    <div class="header">
+        <div class="icon">📅</div>
+        <h1>Book a Meeting</h1>
+        <p class="subtitle">Choose a date and time that works for you</p>
+    </div>
 
-    <label for="name">Full name</label>
-    <input type="text" id="name" placeholder="e.g. Htoo Aung">
+    <div class="field">
+        <label>Full name</label>
+        <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="name" placeholder="Htoo Aung">
+        </div>
+    </div>
 
-    <label for="email">Email</label>
-    <input type="email" id="email" placeholder="you@example.com">
+    <div class="field">
+        <label>Email</label>
+        <div class="input-wrap">
+            <span class="input-icon">📧</span>
+            <input type="email" id="email" placeholder="you@example.com">
+        </div>
+    </div>
 
-    <label for="phone">Phone (optional)</label>
-    <input type="tel" id="phone" placeholder="09xxxxxxxxx">
-    <div class="hint">You can skip this — we'll use your Telegram account.</div>
+    <div class="field">
+        <label>Phone <span style="opacity:0.5;font-weight:400">(optional)</span></label>
+        <div class="input-wrap">
+            <span class="input-icon">📱</span>
+            <input type="tel" id="phone" placeholder="09xxxxxxxxx">
+        </div>
+    </div>
 
-    <label for="date">Date</label>
-    <input type="date" id="date">
+    <div class="field">
+        <label>Date</label>
+        <div class="input-wrap">
+            <span class="input-icon">📆</span>
+            <input type="date" id="date">
+        </div>
+    </div>
 
-    <label for="time">Time</label>
-    <select id="time">
-        <option value="">-- Select a time --</option>
-        <option value="09:00">09:00</option>
-        <option value="10:00">10:00</option>
-        <option value="11:00">11:00</option>
-        <option value="14:00">14:00</option>
-        <option value="15:00">15:00</option>
-        <option value="16:00">16:00</option>
-    </select>
+    <div class="field">
+        <label>Time</label>
+        <div class="input-wrap">
+            <span class="input-icon">🕐</span>
+            <select id="time">
+                <option value="">-- Select a time --</option>
+                <option value="09:00">09:00</option>
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+            </select>
+        </div>
+    </div>
 
-    <button onclick="submit()">Confirm</button>
+    <button class="btn" id="submitBtn" onclick="submit()">Confirm Booking</button>
+</div>
 
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
+<script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
 
-        const today = new Date().toISOString().split('T')[0];
-        document.getElementById('date').min = today;
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').min = today;
 
-        function submit() {
-            const name  = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const phone = document.getElementById('phone').value.trim();
-            const date  = document.getElementById('date').value;
-            const time  = document.getElementById('time').value;
+    function submit() {
+        const name  = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const date  = document.getElementById('date').value;
+        const time  = document.getElementById('time').value;
 
-            if (!name)  { tg.showAlert('Please enter your name.'); return; }
-            if (!email || !email.includes('@')) {
-                tg.showAlert('Please enter a valid email.'); return;
-            }
-            if (!date)  { tg.showAlert('Please pick a date.'); return; }
-            if (!time)  { tg.showAlert('Please pick a time.'); return; }
-            if (date < today) {
-                tg.showAlert('Please pick a future date.'); return;
-            }
+        if (!name)  { tg.showAlert('Please enter your name.'); return; }
+        if (!email || !email.includes('@')) {
+            tg.showAlert('Please enter a valid email.'); return;
+        }
+        if (!date)  { tg.showAlert('Please pick a date.'); return; }
+        if (!time)  { tg.showAlert('Please pick a time.'); return; }
+        if (date < today) {
+            tg.showAlert('Please pick a future date.'); return;
+        }
 
-            const payload = JSON.stringify({
-                type: 'meeting_booking',
-                name: name,
-                email: email,
-                phone: phone,
-                date: date,
-                time: time
-            });
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Booking...';
+
+        const payload = JSON.stringify({
+            type: 'meeting_booking',
+            name: name, email: email, phone: phone,
+            date: date, time: time
+        });
+
+        setTimeout(() => {
             tg.sendData(payload);
             tg.close();
-        }
-    </script>
+        }, 300);
+    }
+</script>
 </body>
 </html>
