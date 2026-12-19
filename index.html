@@ -174,14 +174,13 @@
             <div class="err-msg" id="err-date">Please pick a future date</div>
         </div>
 
-        <div class="section-label">Pick a time</div>
-        <div class="chips" id="timeChips">
-            <button type="button" class="chip" data-time="09:00">09:00</button>
-            <button type="button" class="chip" data-time="10:00">10:00</button>
-            <button type="button" class="chip" data-time="11:00">11:00</button>
-            <button type="button" class="chip" data-time="14:00">14:00</button>
-            <button type="button" class="chip" data-time="15:00">15:00</button>
-            <button type="button" class="chip" data-time="16:00">16:00</button>
+        <div class="field">
+            <label>Time</label>
+            <div class="input-wrap">
+                <span class="input-icon">🕐</span>
+                <input type="time" id="time" step="600">
+            </div>
+            <div class="err-msg" id="err-time">Please pick a time</div>
         </div>
         <div class="err-msg" id="err-time">Please pick a time</div>
     </div>
