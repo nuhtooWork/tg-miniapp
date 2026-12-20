@@ -182,7 +182,6 @@
             </div>
             <div class="err-msg" id="err-time">Please pick a time</div>
         </div>
-        <div class="err-msg" id="err-time">Please pick a time</div>
     </div>
 
     <div class="success-overlay" id="successOverlay">
@@ -229,8 +228,12 @@
         });
 
         // --- Clear errors on input ---
-        ['name', 'email', 'date'].forEach(id => {
+        ['name', 'email', 'date', 'time'].forEach(id => {
             document.getElementById(id).addEventListener('input', () => {
+                document.getElementById(id).classList.remove('error');
+                document.getElementById('err-' + id).classList.remove('show');
+            });
+            document.getElementById(id).addEventListener('change', () => {
                 document.getElementById(id).classList.remove('error');
                 document.getElementById('err-' + id).classList.remove('show');
             });
@@ -265,9 +268,10 @@
             if (parsed < new Date(today + 'T00:00:00')) {
                 showError('date'); return false;
             }
-            if (!selectedTime) {
-                document.getElementById('err-time').classList.add('show');
-                tg.HapticFeedback.notificationOccurred('error');
+
+            const timeVal = document.getElementById('time').value;
+            if (!timeVal) {
+                showError('time');
                 return false;
             }
             return true;
@@ -288,7 +292,7 @@
                 email: document.getElementById('email').value.trim(),
                 phone: document.getElementById('phone').value.trim(),
                 date: document.getElementById('date').value,
-                time: selectedTime
+                time: document.getElementById('time').value
             });
 
             document.getElementById('successOverlay').classList.add('show');
